@@ -80,6 +80,21 @@ footer a{color:#f0abfc;margin:0 8px}
 .fab{position:fixed;bottom:20px;right:20px;z-index:60;padding:14px 18px;border-radius:999px;background:var(--g1);box-shadow:0 0 30px #ec4899;font-weight:800;animation:pulse 1s infinite;border:2px solid #fff;color:#fff;text-decoration:none}
 .toast{position:fixed;bottom:20px;left:20px;z-index:60;padding:12px 18px;border-radius:16px;background:#ffffff2f;backdrop-filter:blur(16px);border:1px solid #fff6;font-size:13px;max-width:260px}
 .counter{display:inline-block;background:#000;color:#4ade80;font-family:monospace;padding:4px 10px;border:3px inset #888;letter-spacing:.3em;margin:10px}
+#chat{position:fixed;bottom:80px;right:20px;z-index:80;width:min(360px,calc(100vw - 40px));height:480px;display:none;flex-direction:column;border-radius:24px;background:#120a24ee;border:3px solid #f0abfc;box-shadow:0 0 60px #ec4899,0 0 120px #7c3aed;overflow:hidden}
+#chat.open{display:flex}
+#chat header{padding:12px 16px;background:var(--g1);font-weight:900;display:flex;justify-content:space-between;align-items:center;font-size:14px}
+#chat header button{background:none;border:none;color:#fff;font-size:18px;cursor:pointer}
+#msgs{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:13px}
+.m{padding:8px 12px;border-radius:14px;max-width:85%}
+.m.bot{background:#7c3aed66;align-self:flex-start}.m.me{background:#ec489966;align-self:flex-end}
+.sug{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 8px}
+.sug button,.aibtn{background:#ffffff18;border:1px solid #f0abfc;color:#fde68a;border-radius:999px;padding:4px 10px;font:inherit;font-size:11px;cursor:pointer}
+#chat form{display:flex;gap:6px;padding:10px;border-top:1px solid #ffffff33}
+#chat input{flex:1;padding:8px 12px;border-radius:999px;border:none;background:#ffffff22;color:#fff;font:inherit}
+#chat form button{border:none;border-radius:999px;padding:8px 14px;background:var(--g1);color:#fff;cursor:pointer;font-weight:800}
+.aibtn{padding:10px 18px;font-size:14px;margin:6px;animation:pulse 1.5s infinite}
+.out{margin-top:14px;min-height:60px;padding:14px;border-radius:14px;background:#00000066;color:#4ade80;font-family:monospace;font-size:13px;white-space:pre-wrap}
+.meter{height:14px;border-radius:99px;background:#ffffff22;overflow:hidden;margin:8px 0}.meter i{display:block;height:100%;width:0;background:var(--g1);transition:width .5s}
 </style>
 </head>
 <body>
@@ -89,7 +104,7 @@ footer a{color:#f0abfc;margin:0 8px}
 
 <nav>
   <div class="logo grad">✨ UjvalAI™</div>
-  <div><a href="#about">🙋 About</a><a href="#work">🚀 Work</a><a href="#skills">⚡ Skills</a><a href="#record">📜 Record</a><a href="#faq">💡 FAQ</a></div>
+  <div><a href="#about">🙋 About</a><a href="#work">🚀 Work</a><a href="#skills">⚡ Skills</a><a href="#ai">🤖 AI Lab</a><a href="#record">📜 Record</a><a href="#faq">💡 FAQ</a></div>
   <a class="btn" href="#contact" style="padding:8px 18px;margin:0;text-decoration:none">Say Hello 👋</a>
 </nav>
 
@@ -168,6 +183,18 @@ footer a{color:#f0abfc;margin:0 8px}
   <p style="margin-top:20px"><a class="btn" href="https://ujval.runs-on.dev/resume.pdf" target="_blank" rel="noopener">📄 Open Résumé (PDF)</a></p>
 </section>
 
+<section id="ai">
+  <div class="crumbs">Home › Features › Artificial Intelligence › Agentic › <b>AI Lab 🧪</b></div>
+  <span class="eyebrow">🤖 Powered by AI™ (a JavaScript array)</span>
+  <h2>Next-Gen <span class="grad">AI Features</span> 🧠✨</h2>
+  <div class="grid">
+    <div class="glass"><span class="new">✨ NEW</span><div class="ico">🎯</div><h3>AI Pitch Generator</h3><p>Instantly generate a hyper-personalized, synergy-rich pitch for why you should hire Ujval.</p><button class="aibtn" id="pitchBtn">✨ Generate Pitch</button><div class="out" id="pitchOut">Click to unleash…</div></div>
+    <div class="glass"><span class="new">🔥 HOT</span><div class="ico">📈</div><h3>Hireability Analyzer</h3><p>Our proprietary neural engine scans this page to compute your candidate-fit score.</p><button class="aibtn" id="scoreBtn">🧠 Analyze Fit</button><div class="meter"><i id="scoreBar"></i></div><div class="out" id="scoreOut">Awaiting input…</div></div>
+    <div class="glass"><div class="ico">🪙</div><h3>Token Burner 9000</h3><p>Watch tokens vanish in real time for absolutely no reason.</p><button class="aibtn" id="tokBtn">🔥 Burn Tokens</button><div class="out" id="tokOut">0 tokens burned · $0.00</div></div>
+    <div class="glass"><div class="ico">🌈</div><h3>AI Mode™</h3><p>Toggle maximum AI. Adds more gradients. (There were already too many.)</p><button class="aibtn" id="modeBtn">🌀 Enable AI Mode</button></div>
+  </div>
+</section>
+
 <section id="faq">
   <div class="crumbs">Home › Help › <b>FAQ</b></div>
   <span class="eyebrow">💡 Questions</span>
@@ -197,13 +224,48 @@ footer a{color:#f0abfc;margin:0 8px}
 </div>
 
 <div class="toast" id="toast">🟢 Ujval just pushed to main 🎉</div>
-<a class="fab" href="#contact">💬 Hire Ujval</a>
+<button class="fab" id="fab">💬 Chat with UjvalGPT-∞ ✨</button>
+<div id="chat" role="dialog" aria-label="UjvalGPT chat">
+  <header><span>🤖 UjvalGPT-∞ <small>(not actually AI)</small></span><button id="x" aria-label="Close">✕</button></header>
+  <div id="msgs"></div>
+  <div class="sug"><button>What does Ujval build?</button><button>Tech stack?</button><button>Hire him?</button><button>Where did he study?</button><button>Contact</button></div>
+  <form id="f"><input id="q" placeholder="Ask me anything…" autocomplete="off"><button>➤</button></form>
+</div>
 
 <script>
 const g=document.getElementById('glow'),em=['✨','💫','🌈','🔥','🚀','💜'];let last=0;
 addEventListener('mousemove',e=>{g.style.left=e.clientX+'px';g.style.top=e.clientY+'px';
  if(Date.now()-last>60){last=Date.now();const t=document.createElement('span');t.className='trail';t.textContent=em[Math.random()*em.length|0];t.style.left=e.clientX+'px';t.style.top=e.clientY+'px';document.body.appendChild(t);setTimeout(()=>t.remove(),1000)}});
 const msgs=["🟢 Ujval just pushed to main 🎉","🔥 12 people viewing this portfolio right now","✨ Oeca v0.1.0 is live on GitHub","🦀 Another Rust crate has been compiled","⚡ Only 1 intern available (Ujval)!"];
+const $=id=>document.getElementById(id),pick=a=>a[Math.random()*a.length|0];
+// "AI": keyword matching over real facts. No model, no network.
+const kb=[
+ [/hire|intern|job|work with/,"Absolutely. 🚀 Ujval is open to internships and collabs. He's built internal tools at Al Mulla Group and ships side projects on GitHub. ujvalsaisurya21@gmail.com"],
+ [/oeca|notch|rust/,"Oeca is a native notch for the Windows desktop: time, now playing, a timer and clipboard history. One small Rust executable on Win32 and Direct2D, no runtime, no web view. v0.1.0 is released. 🦀"],
+ [/dockicon|icon/,"Dockicons is a macOS-inspired icon library and generator for GitHub and the web, with live previews. Live at dockicons.vercel.app ✨"],
+ [/prem|football|ml|machine|model/,"PremScout is a football intelligence platform with three models: player similarity, transfer value estimates and match outcome prediction. Python, FastAPI, scikit-learn, XGBoost. Still in progress. ⚽"],
+ [/starve|sched|cpu/,"StarveGuard is a research prototype that detects process starvation under preemptive priority scheduling and applies multi-tier aging so low-priority jobs still progress. ⏱️"],
+ [/build|project|made|work/,"Four things: Oeca (Rust, Windows notch), Dockicons (React icon generator), PremScout (football ML) and StarveGuard (CPU scheduling). Scroll to 🚀 Work!"],
+ [/stack|tech|skill|language|know/,"TypeScript, React, Next.js, GSAP, Laravel, PHP, MySQL, FastAPI, Rust, Win32, Python, scikit-learn, XGBoost, plus Git, Figma and Vercel. 🛠️"],
+ [/study|college|univers|vit|school|edu|class/,"Ujval studies Computer Science at VIT University, class of 2028. 🎓"],
+ [/contact|email|reach|mail|hello/,"ujvalsaisurya21@gmail.com or github.com/ujvall 📩"],
+ [/resume|cv/,"Résumé PDF: ujval.runs-on.dev/resume.pdf 📄"],
+ [/real|serious|ai|gpt|model|human/,"I'm a regex in a trench coat. 🧥 The real portfolio is at ujval.runs-on.dev."],
+ [/hi|hello|hey/,"Hey! 👋 Ask me about projects, stack, or hiring Ujval."]];
+const fall=["Great question! ✨ Unfortunately I only know Ujval's projects, stack, education and contact info. Try one of the chips!","As a large language regex, I cannot help with that. 🤖 Ask about Ujval's work instead!","Let me delegate that to my agentic swarm… they said ask about projects. 🐝"];
+const add=(t,c)=>{const d=document.createElement('div');d.className='m '+c;d.textContent=t;$('msgs').appendChild(d);$('msgs').scrollTop=1e9;return d};
+add("Hi! I'm UjvalGPT-∞ 🤖✨ Ask me anything about Ujval. (Fine print: I'm a keyword matcher.)",'bot');
+const ask=t=>{if(!t.trim())return;add(t,'me');const th=add('✨ thinking… 🧠','bot');
+ setTimeout(()=>{th.textContent=(kb.find(([r])=>r.test(t.toLowerCase()))||[0,pick(fall)])[1]},700+Math.random()*900)};
+$('fab').onclick=()=>$('chat').classList.toggle('open');$('x').onclick=()=>$('chat').classList.remove('open');
+$('f').onsubmit=e=>{e.preventDefault();ask($('q').value);$('q').value=''};
+document.querySelectorAll('.sug button').forEach(b=>b.onclick=()=>ask(b.textContent));
+const type=(el,t)=>{el.textContent='';let n=0;const h=setInterval(()=>{el.textContent+=t[n++];if(n>=t.length)clearInterval(h)},25)};
+$('pitchBtn').onclick=()=>type($('pitchOut'),`Ujval is a ${pick(['passionate','results-driven','synergistic','agentic'])} CS student at VIT who ${pick(['leverages','unleashes','seamlessly elevates'])} Rust, TypeScript and Python to ship real things: a Windows notch, an icon generator, football ML and a scheduler. ${pick(['10x vibes.','Zero buzzwords. (Lie.)','Hire him before the gradients unionize.'])}`);
+$('scoreBtn').onclick=()=>{$('scoreOut').textContent='🧠 Scanning 4 projects, 1 internship, 47 emojis…';$('scoreBar').style.width='0';
+ setTimeout(()=>{$('scoreBar').style.width='99%';$('scoreOut').textContent='✅ Fit score: 99.9% (the remaining 0.1% is the Comic Sans)'},1200)};
+let tk=0,th;$('tokBtn').onclick=()=>{clearInterval(th);th=setInterval(()=>{tk+=Math.floor(Math.random()*9000);$('tokOut').textContent=`${tk.toLocaleString()} tokens burned · $${(tk*.00003).toFixed(2)} 💸`},100)};
+$('modeBtn').onclick=e=>{const on=document.body.classList.toggle('ai');document.documentElement.style.filter=on?'saturate(2.5) hue-rotate(40deg)':'';e.target.textContent=on?'🌀 Disable AI Mode':'🌀 Enable AI Mode'};
 let i=0;setInterval(()=>{document.getElementById('toast').textContent=msgs[i++%msgs.length]},3000);
 </script>
 </body>
